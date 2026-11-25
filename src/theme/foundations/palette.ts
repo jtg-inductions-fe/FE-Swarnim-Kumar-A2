@@ -8,4 +8,14 @@ export const palette: PaletteOptions = {
     primary: {
         main: COLORS.PRIMARY.MAIN,
     },
+    secondary: {
+        main: COLORS.SECONDARY.MAIN,
+    },
+    background: {
+        default: COLORS.BACKGROUND.DEFAULT,
+    },
+    text: {
+        primary: COLORS.TEXT.PRIMARY,
+        secondary: COLORS.TEXT.SECONDARY,
+    },
 };
