@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 
 import App from 'App';
 import { store } from 'app/store';
-import { GlobalErrorFallback } from 'components/globalErrorFallback';
+import { GlobalErrorFallback } from 'components/GlobalErrorFallback';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';

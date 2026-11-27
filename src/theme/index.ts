@@ -1,6 +1,6 @@
-import { SCALING_FACTOR } from 'constants';
-
 import { createTheme } from '@mui/material/styles';
+
+import { SCALING_FACTOR, TYPOGRAPHY } from '@constant';
 
 /* Customized MUI components themes */
 import { components } from './components';
@@ -16,7 +16,7 @@ let theme = createTheme({
     mixins,
     components,
     typography: {
-        fontFamily: 'Inter',
+        fontFamily: TYPOGRAPHY.FONT_FAMILY,
         ...typography.typographyUtil,
     },
     spacing: (factor: number) =>
