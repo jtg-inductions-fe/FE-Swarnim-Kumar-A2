@@ -2,11 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import App from 'App';
-import { store } from 'app/store';
-import { GlobalErrorFallback } from 'components/GlobalErrorFallback';
+import { GlobalErrorFallback } from 'components/GlobalErrorFallback/GlobalErrorFallback';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';
+import { store } from 'redux/store';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
