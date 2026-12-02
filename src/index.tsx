@@ -2,11 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import App from 'App';
-import { GlobalErrorFallback } from 'components/GlobalErrorFallback/GlobalErrorFallback';
+import { GlobalErrorFallback } from 'components/GlobalErrorFallback/GlobalErrorFallback.component';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';
-import { store } from 'redux/store';
+import { store } from 'store';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
@@ -16,15 +16,15 @@ const rootElement = document.getElementById('root') as HTMLElement;
 
 createRoot(rootElement).render(
     <StrictMode>
-        <ThemeProvider theme={theme}>
-            <CssBaseline />
-            <ErrorBoundary FallbackComponent={GlobalErrorFallback}>
-                <BrowserRouter>
-                    <Provider store={store}>
+        <Provider store={store}>
+            <ThemeProvider theme={theme}>
+                <CssBaseline />
+                <ErrorBoundary FallbackComponent={GlobalErrorFallback}>
+                    <BrowserRouter>
                         <App />
-                    </Provider>
-                </BrowserRouter>
-            </ErrorBoundary>
-        </ThemeProvider>
+                    </BrowserRouter>
+                </ErrorBoundary>
+            </ThemeProvider>
+        </Provider>
     </StrictMode>,
 );

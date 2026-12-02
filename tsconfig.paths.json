@@ -3,8 +3,9 @@
         "baseUrl": "./src",
         "paths": {
             "@assets/*": ["assets/*"],
-            "@constant": ["constants/index"],
-            "@theme": ["theme/index"]
+            "@constants": ["constants"],
+            "@theme": ["theme"],
+            "@pages": ["pages"]
         }
     }
 }

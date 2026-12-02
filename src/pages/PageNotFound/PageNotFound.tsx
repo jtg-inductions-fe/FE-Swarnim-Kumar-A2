@@ -1,9 +1,13 @@
-import { ERROR_MESSAGES } from '@constant';
+import { Box, Typography } from '@mui/material';
+
+import { ERROR_MESSAGES } from '@constants';
 
 export function PageNotFound() {
     return (
-        <div>
-            <h1>{ERROR_MESSAGES.GLOBAL.NOT_FOUND}</h1>
-        </div>
+        <Box>
+            <Typography variant="h1">
+                {ERROR_MESSAGES.GLOBAL.NOT_FOUND}
+            </Typography>
+        </Box>
     );
 }

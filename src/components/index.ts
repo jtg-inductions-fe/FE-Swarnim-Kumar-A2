@@ -1,10 +1,10 @@
-export { GlobalErrorFallback } from './GlobalErrorFallback/GlobalErrorFallback';
+export { GlobalErrorFallback } from './GlobalErrorFallback/GlobalErrorFallback.component';
 export {
     Search,
     SearchIconWrapper,
     StyledAppLogo,
     StyledInputBase,
 } from './Header/Header.styles';
-export { SearchAppBar } from './Header/Header';
-export { Home } from '../pages/Home/Home';
-export { PageNotFound } from '../pages/PageNotFound/PageNotFound';
+export { Header } from './Header/Header.component';
+export { Home } from '@pages';
+export { PageNotFound } from '@pages';

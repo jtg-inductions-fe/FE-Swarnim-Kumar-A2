@@ -76,7 +76,12 @@ export default tseslint.config(
                 },
                 {
                     selector: 'function',
-                    format: ['camelCase', 'PascalCase'],
+                    format: ['camelCase'],
+                },
+                {
+                    selector: 'function',
+                    modifiers: ['exported'],
+                    format: ['PascalCase'],
                 },
                 {
                     selector: 'typeLike',

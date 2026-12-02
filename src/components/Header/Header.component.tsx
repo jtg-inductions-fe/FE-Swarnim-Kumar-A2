@@ -11,13 +11,13 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 
-export function SearchAppBar() {
+export function Header() {
     return (
-        <Box sx={{ flexGrow: 1 }}>
+        <Box flexGrow={1}>
             <AppBar position="sticky">
                 <Toolbar>
                     <StyledAppLogo>
-                        <Typography variant="h6" noWrap component="div">
+                        <Typography variant="h3" noWrap component={'div'}>
                             GitSearch
                         </Typography>
                     </StyledAppLogo>

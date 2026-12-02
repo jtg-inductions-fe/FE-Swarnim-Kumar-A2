@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 
-import { SCALING_FACTOR, TYPOGRAPHY } from '@constant';
+import { SCALING_FACTOR, TYPOGRAPHY } from '@constants';
 
 /* Customized MUI components themes */
 import { components } from './components';
