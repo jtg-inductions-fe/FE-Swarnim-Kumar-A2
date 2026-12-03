@@ -1,11 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import App from 'App';
-import { GlobalErrorFallback } from 'components/GlobalErrorFallback/GlobalErrorFallback.component';
-import { ErrorBoundary } from 'react-error-boundary';
+import { App } from 'App';
 import { Provider } from 'react-redux';
-import { BrowserRouter } from 'react-router';
 import { store } from 'store';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
@@ -19,11 +16,7 @@ createRoot(rootElement).render(
         <Provider store={store}>
             <ThemeProvider theme={theme}>
                 <CssBaseline />
-                <ErrorBoundary FallbackComponent={GlobalErrorFallback}>
-                    <BrowserRouter>
-                        <App />
-                    </BrowserRouter>
-                </ErrorBoundary>
+                <App />
             </ThemeProvider>
         </Provider>
     </StrictMode>,

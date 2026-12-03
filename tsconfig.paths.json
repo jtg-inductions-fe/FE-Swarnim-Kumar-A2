@@ -5,7 +5,8 @@
             "@assets/*": ["assets/*"],
             "@constants": ["constants"],
             "@theme": ["theme"],
-            "@pages": ["pages"]
+            "@pages": ["pages"],
+            "@components": ["components"]
         }
     }
 }

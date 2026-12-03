@@ -1,10 +1,8 @@
 import { Button, styled } from '@mui/material';
 
-import { COLORS } from '@constants';
-
-const ButtonWrapper = styled(Button)(() => ({
+const ButtonWrapper = styled(Button)((theme) => ({
     width: 50,
-    backgroundColor: COLORS.SECONDARY.MAIN,
+    backgroundColor: theme.theme.palette.secondary.main,
 }));
 
 export { ButtonWrapper };

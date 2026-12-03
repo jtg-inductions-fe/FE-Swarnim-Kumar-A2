@@ -1,42 +1,30 @@
-import { Box } from '@mui/material';
-import InputBase from '@mui/material/InputBase';
+import { Autocomplete, Box } from '@mui/material';
+import { inputBaseClasses } from '@mui/material/InputBase';
 import { alpha, styled } from '@mui/material/styles';
 
 const Search = styled(Box)(({ theme }) => ({
-    position: 'relative',
-    borderRadius: theme.shape.borderRadius,
+    display: 'flex',
+    alignItems: 'center',
+    flexGrow: 1,
+    paddingLeft: '1rem',
+    height: '5rem',
     backgroundColor: alpha(theme.palette.common.white, 0.9),
     '&:hover': {
         backgroundColor: alpha(theme.palette.common.white, 1),
     },
-    marginLeft: theme.spacing(1),
-    width: 'auto',
+    maxWidth: '40rem',
 }));
 
-const SearchIconWrapper = styled(Box)(({ theme }) => ({
-    padding: theme.spacing(0, 2),
-    height: '100%',
-    position: 'absolute',
-    pointerEvents: 'none',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-}));
-
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-    color: 'inherit',
+const StyledAutoComplete = styled(Autocomplete)(({ theme }) => ({
     width: '100%',
-    '& .MuiInputBase-input': {
-        paddingLeft: `calc(1em + ${theme.spacing(4)})`,
+    [`& .${inputBaseClasses.root}`]: {
+        color: theme.palette.grey[900],
     },
 }));
 
-const StyledAppLogo = styled(Box)(({ theme }) => ({
+const StyledAppLogo = styled(Box)(() => ({
     flexGrow: 1,
-    display: 'none',
-    [theme.breakpoints.up('sm')]: {
-        display: 'block',
-    },
+    display: 'block',
 }));
 
-export { Search, SearchIconWrapper, StyledAppLogo, StyledInputBase };
+export { Search, StyledAppLogo, StyledAutoComplete };

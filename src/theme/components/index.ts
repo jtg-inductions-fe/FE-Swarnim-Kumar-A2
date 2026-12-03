@@ -3,10 +3,8 @@ import type { Components } from '@mui/material/styles';
 // Local Font files
 import InterBoldTTF from '@assets/fonts/inter/Inter_18pt-Bold.ttf';
 import InterLightTTF from '@assets/fonts/inter/Inter_18pt-Light.ttf';
-import InterMediumTTF from '@assets/fonts/inter/Inter_18pt-Medium.ttf';
 import InterBoldWOFF2 from '@assets/fonts/inter/Inter-Bold.woff2';
 import InterLightWOFF2 from '@assets/fonts/inter/Inter-Light.woff2';
-import InterMediumWOFF2 from '@assets/fonts/inter/Inter-Medium.woff2';
 import InterRegularTTF from '@assets/fonts/inter/inter-regular.ttf';
 import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
 import { TYPOGRAPHY } from '@constants';
@@ -36,11 +34,6 @@ const fontFaceDeclarations = [
         TYPOGRAPHY.FONT_WEIGHTS.REGULAR,
         InterRegularWOFF2,
         InterRegularTTF,
-    ),
-    createFontFaceDeclaration(
-        TYPOGRAPHY.FONT_WEIGHTS.MEDIUM,
-        InterMediumWOFF2,
-        InterMediumTTF,
     ),
     createFontFaceDeclaration(
         TYPOGRAPHY.FONT_WEIGHTS.BOLD,
