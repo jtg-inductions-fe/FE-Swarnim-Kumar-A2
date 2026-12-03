@@ -1,10 +1,9 @@
-import type { Theme } from '@mui/material/styles';
 import type {
     TypographyOptions,
     TypographyUtils,
 } from '@mui/material/styles/createTypography';
 
-import { HTML_FONT_SIZE } from '@constant';
+import { HTML_FONT_SIZE, TYPOGRAPHY } from '@constants';
 
 /* Custom px to rem function */
 const typographyUtil: TypographyUtils = {
@@ -22,23 +21,35 @@ const typographyUtil: TypographyUtils = {
  * @param theme - Theme object to access the breakpoints.
  * @returns The function returns a TypographyOptions object, which includes various typography settings,
  */
-const typographyStyle = (theme: Theme): TypographyOptions => ({
-    fontFamily: 'Inter',
+const typographyStyle = (): TypographyOptions => ({
+    fontFamily: TYPOGRAPHY.FONT_FAMILY,
     htmlFontSize: HTML_FONT_SIZE,
 
-    fontWeightLight: 400,
-    fontWeightRegular: 500,
-    fontWeightMedium: 600,
-
     h1: {
-        fontSize: typographyUtil.pxToRem(30),
-        fontWeight: 700,
-        lineHeight: typographyUtil.pxToRem(45),
-
-        [theme.breakpoints.up('md')]: {
-            fontSize: typographyUtil.pxToRem(48),
-            lineHeight: typographyUtil.pxToRem(62.5),
-        },
+        fontSize: typographyUtil.pxToRem(TYPOGRAPHY.FONT_SIZES.H1),
+        fontWeight: TYPOGRAPHY.FONT_WEIGHTS.BOLD,
+        lineHeight: typographyUtil.pxToRem(TYPOGRAPHY.LINE_HEIGHTS.H1),
+    },
+    h2: {
+        fontSize: typographyUtil.pxToRem(TYPOGRAPHY.FONT_SIZES.H2),
+        fontWeight: TYPOGRAPHY.FONT_WEIGHTS.BOLD,
+        lineHeight: typographyUtil.pxToRem(TYPOGRAPHY.LINE_HEIGHTS.H2),
+    },
+    h3: {
+        fontSize: typographyUtil.pxToRem(TYPOGRAPHY.FONT_SIZES.H3),
+        fontWeight: TYPOGRAPHY.FONT_WEIGHTS.REGULAR,
+        lineHeight: typographyUtil.pxToRem(TYPOGRAPHY.LINE_HEIGHTS.H3),
+    },
+    body1: {
+        fontSize: typographyUtil.pxToRem(TYPOGRAPHY.FONT_SIZES.BODY1),
+        fontWeight: TYPOGRAPHY.FONT_WEIGHTS.REGULAR,
+        lineHeight: typographyUtil.pxToRem(TYPOGRAPHY.LINE_HEIGHTS.BODY1),
+    },
+    button: {
+        fontSize: typographyUtil.pxToRem(TYPOGRAPHY.FONT_SIZES.BUTTON),
+        fontWeight: TYPOGRAPHY.FONT_WEIGHTS.REGULAR,
+        lineHeight: typographyUtil.pxToRem(TYPOGRAPHY.LINE_HEIGHTS.BUTTON),
+        textTransform: TYPOGRAPHY.BUTTON_TEXT_TRANSFORM,
     },
 });
 

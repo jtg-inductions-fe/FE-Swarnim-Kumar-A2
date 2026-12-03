@@ -16,6 +16,13 @@ const lineClamp = (lines: number = 1): CSSProperties => ({
     WebkitLineClamp: lines,
 });
 
+const truncate: CSSProperties = {
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+};
+
 export const mixins: MixinsOptions = {
     lineClamp,
+    truncate,
 };
