@@ -1,15 +1,6 @@
-import {
-    Search,
-    SearchIconWrapper,
-    StyledAppLogo,
-    StyledInputBase,
-} from 'components/Header/Header.styles';
+import { AppBar, Box, TextField, Toolbar, Typography } from '@mui/material';
 
-import SearchIcon from '@mui/icons-material/Search';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
+import { Search, StyledAppLogo, StyledAutoComplete } from './Header.styles';
 
 export function Header() {
     return (
@@ -17,17 +8,22 @@ export function Header() {
             <AppBar position="sticky">
                 <Toolbar>
                     <StyledAppLogo>
-                        <Typography variant="h3" noWrap component={'div'}>
+                        <Typography variant="h3" noWrap>
                             GitSearch
                         </Typography>
                     </StyledAppLogo>
                     <Search>
-                        <SearchIconWrapper>
-                            <SearchIcon />
-                        </SearchIconWrapper>
-                        <StyledInputBase
-                            placeholder="Search…"
-                            inputProps={{ 'aria-label': 'search' }}
+                        <StyledAutoComplete
+                            freeSolo
+                            options={[]}
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    label="Search"
+                                    variant="standard"
+                                    size="small"
+                                />
+                            )}
                         />
                     </Search>
                 </Toolbar>

@@ -26,7 +26,7 @@ let theme = createTheme({
 /* Extend the base theme with additional configurations */
 theme = createTheme(theme, {
     typography: {
-        ...typography.typographyStyle(theme),
+        ...typography.typographyStyle(),
     },
 });
 

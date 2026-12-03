@@ -1,15 +1,14 @@
-import type { FallbackProps } from 'react-error-boundary';
+import { Link, useRouteError } from 'react-router';
 
-import { Button, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 
 import { ERROR_MESSAGES } from '@constants';
 
 import { ErrorMessage, FallbackWrapper } from './GlobalErrorFallback.styles';
 
-export function GlobalErrorFallback({
-    error,
-    resetErrorBoundary,
-}: FallbackProps) {
+export function GlobalErrorFallback() {
+    const error = useRouteError();
+
     return (
         <FallbackWrapper role="alert">
             <Typography variant="h2">
@@ -18,9 +17,7 @@ export function GlobalErrorFallback({
             <ErrorMessage variant="body1" color="error">
                 {error instanceof Error ? error.message : String(error)}
             </ErrorMessage>
-            <Button onClick={resetErrorBoundary} variant="contained">
-                {ERROR_MESSAGES.GLOBAL.TRY_AGAIN}
-            </Button>
+            <Link to="/">{ERROR_MESSAGES.GLOBAL.BACK_TO_HOME_BUTTON}</Link>
         </FallbackWrapper>
     );
 }
