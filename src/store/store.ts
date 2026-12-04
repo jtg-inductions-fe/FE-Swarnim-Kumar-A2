@@ -1,6 +1,10 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
-const rootReducer = combineReducers({});
+import { authReducer } from './auth/authSlice';
+
+const rootReducer = combineReducers({
+    authReducer,
+});
 
 export type RootState = ReturnType<typeof rootReducer>;
 export function setupStore(preloadedState?: Partial<RootState>) {
@@ -11,3 +15,4 @@ export function setupStore(preloadedState?: Partial<RootState>) {
 }
 
 export const store = setupStore();
+export type AppDispatch = typeof store.dispatch;
