@@ -1,4 +1,4 @@
-import { clearStorage, getTokenFromStorage, saveTokenToStorage } from 'utils';
+import { getTokenFromStorage, saveTokenToStorage } from 'utils';
 
 import { ERROR_MESSAGES } from '@constants';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
@@ -34,7 +34,9 @@ export const loginWithGithub = createAsyncThunk<
 
         const userData = (await response.json()) as GithubProfile;
 
-        if (credentials.username !== userData.login) {
+        if (
+            credentials.username.toLowerCase() !== userData.login.toLowerCase()
+        ) {
             return rejectWithValue(ERROR_MESSAGES.LOGIN.BAD_CREDENTIALS);
         }
 
@@ -65,7 +67,6 @@ const authSlice = createSlice({
         logout: (state) => {
             state.isAuthenticated = false;
             state.user = null;
-            clearStorage();
         },
     },
     extraReducers: (builder) => {
