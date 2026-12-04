@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
 import { logout } from 'store/auth/authSlice';
 import { useAppDispatch, useAppSelector } from 'store/hooks';
+import { clearStorage } from 'utils';
 
 import { AppBar, Box, TextField, Toolbar, Typography } from '@mui/material';
 
@@ -17,7 +18,8 @@ export function Header() {
 
     const handleLogout = () => {
         dispatch(logout());
-        navigate('/login', { replace: true });
+        clearStorage();
+        void navigate('/login', { replace: true });
     };
 
     return (
