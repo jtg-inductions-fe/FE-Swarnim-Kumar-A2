@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
 import { logout } from 'store/auth/authSlice';
-import { useAppDispatch } from 'store/hooks';
+import { useAppDispatch, useAppSelector } from 'store/hooks';
+import { clearStorage } from 'utils';
 
 import { AppBar, Box, TextField, Toolbar, Typography } from '@mui/material';
 
@@ -11,10 +12,14 @@ import { Search, StyledAppLogo, StyledAutoComplete } from './Header.styles';
 export function Header() {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+    const isAuthenticated = useAppSelector(
+        (state) => state.authReducer.isAuthenticated,
+    );
 
     const handleLogout = () => {
         dispatch(logout());
-        await navigate('/login', { replace: true });
+        clearStorage();
+        void navigate('/login', { replace: true });
     };
 
     return (
@@ -26,7 +31,9 @@ export function Header() {
                             GitSearch
                         </Typography>
                     </StyledAppLogo>
-                    <Button onClick={handleLogout}>Logout</Button>
+                    {isAuthenticated && (
+                        <Button onClick={handleLogout}>Logout</Button>
+                    )}
                     <Search>
                         <StyledAutoComplete
                             freeSolo

@@ -11,7 +11,11 @@ function clearStorage() {
 }
 
 function getTokenFromStorage() {
-    return localStorage.getItem(TOKEN_LOCAL_STORAGE_KEY);
+    try {
+        return localStorage.getItem(TOKEN_LOCAL_STORAGE_KEY);
+    } catch {
+        return null;
+    }
 }
 
 export { saveTokenToStorage, clearStorage, getTokenFromStorage };
