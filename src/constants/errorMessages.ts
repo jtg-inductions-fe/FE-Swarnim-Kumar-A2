@@ -4,5 +4,9 @@ export const ERROR_MESSAGES = {
         TRY_AGAIN: 'Try Again',
         NOT_FOUND: '404 - Page Not Found',
         BACK_TO_HOME_BUTTON: 'Back to Home',
+        UNEXPECTED_ERROR: 'An unexpected error occurred',
+    },
+    LOGIN: {
+        BAD_CREDENTIALS: 'Username or PAT token was incorrect',
     },
 };
