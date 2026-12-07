@@ -18,7 +18,7 @@ const Search = styled(Box)(({ theme }) => ({
 const StyledAutoComplete = styled(Autocomplete)(({ theme }) => ({
     width: '100%',
     [`& .${inputBaseClasses.root}`]: {
-        color: theme.palette.grey[900],
+        color: theme.palette.common.black,
     },
 }));
 
