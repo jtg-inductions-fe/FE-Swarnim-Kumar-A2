@@ -1,13 +1,12 @@
-import { Header } from 'components';
 import { Outlet } from 'react-router';
+
+import { Header } from 'components';
 
 import { Box } from '@mui/material';
 
-export function BaseLayout() {
-    return (
-        <Box>
-            <Header />
-            <Outlet />
-        </Box>
-    );
-}
+export const BaseLayout = () => (
+    <Box>
+        <Header />
+        <Outlet />
+    </Box>
+);

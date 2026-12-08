@@ -4,11 +4,9 @@ import { CssBaseline, ThemeProvider } from '@mui/material';
 
 import { theme } from '@theme';
 
-export function App() {
-    return (
-        <ThemeProvider theme={theme}>
-            <CssBaseline />
-            <Outlet />
-        </ThemeProvider>
-    );
-}
+export const App = () => (
+    <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Outlet />
+    </ThemeProvider>
+);

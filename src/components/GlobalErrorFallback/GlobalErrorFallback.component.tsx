@@ -2,11 +2,11 @@ import { Link, useRouteError } from 'react-router';
 
 import { Typography } from '@mui/material';
 
-import { ERROR_MESSAGES } from '@constants';
-
 import { ErrorMessage, FallbackWrapper } from './GlobalErrorFallback.styles';
 
-export function GlobalErrorFallback() {
+import { ERROR_MESSAGES } from '@constants';
+
+export const GlobalErrorFallback = () => {
     const error = useRouteError();
 
     return (
@@ -20,4 +20,4 @@ export function GlobalErrorFallback() {
             <Link to="/">{ERROR_MESSAGES.GLOBAL.BACK_TO_HOME_BUTTON}</Link>
         </FallbackWrapper>
     );
-}
+};

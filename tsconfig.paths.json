@@ -6,7 +6,9 @@
             "@constants": ["constants"],
             "@theme": ["theme"],
             "@pages": ["pages"],
-            "@components": ["components"]
+            "@components": ["components"],
+            "@store": ["store"],
+            "@utils": ["utils"]
         }
     }
 }

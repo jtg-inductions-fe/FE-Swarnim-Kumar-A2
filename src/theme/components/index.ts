@@ -7,6 +7,7 @@ import InterBoldWOFF2 from '@assets/fonts/inter/Inter-Bold.woff2';
 import InterLightWOFF2 from '@assets/fonts/inter/Inter-Light.woff2';
 import InterRegularTTF from '@assets/fonts/inter/inter-regular.ttf';
 import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
+
 import { TYPOGRAPHY } from '@constants';
 
 const createFontFaceDeclaration = (
