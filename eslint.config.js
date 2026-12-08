@@ -58,11 +58,17 @@ export default tseslint.config(
                 {
                     groups: [
                         // TODO: Update the groups as per the requirement.
-                        ['^react$', '^react-dom'],
+                        [
+                            '^react$',
+                            '^react-dom',
+                            '^react-router',
+                            '^react-redux',
+                            '^@reduxjs/toolkit',
+                        ],
                         ['^\\w'],
                         ['^@mui'],
                         [
-                            '^@(?:|assets|components|constant|layout|routes|theme)',
+                            '^@(assets|components|constant|layout|routes|theme|store|utils)(/|$)',
                         ],
                         ['^\\./', '^\\.\\./'],
                     ],
