@@ -1,4 +1,4 @@
-import { AppBar, Box, TextField, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, Toolbar, Typography } from '@mui/material';
 
 import { StyledButton } from '@components';
 
