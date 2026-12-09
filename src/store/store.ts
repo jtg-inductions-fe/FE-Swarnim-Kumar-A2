@@ -14,5 +14,8 @@ export function setupStore(preloadedState?: Partial<RootState>) {
     });
 }
 
-export const store = setupStore();
-export type AppDispatch = typeof store.dispatch;
+const store = setupStore();
+
+type AppDispatch = typeof store.dispatch;
+
+export { store, type AppDispatch };

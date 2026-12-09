@@ -1,5 +1,1 @@
-export {
-    saveTokenToStorage,
-    getTokenFromStorage,
-    clearStorage,
-} from './tokenStorage';
+export { saveToStorage, getFromStorage, clearStorage } from './tokenStorage';

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-
-import { TextField } from 'components';
 import { useNavigate } from 'react-router';
+
 import { clearError, loginWithGithub } from 'store/auth/authSlice';
 import { useAppDispatch, useAppSelector } from 'store/hooks';
 
 import { Alert, CircularProgress } from '@mui/material';
+
+import { StyledTextField } from '@components';
 
 import {
     LoginDialog,
@@ -14,7 +15,7 @@ import {
     SubmitButton,
 } from './Login.styles';
 
-function LoginPage() {
+export const LoginPage = () => {
     const [username, setUsername] = useState('');
     const [token, setToken] = useState('');
 
@@ -23,25 +24,22 @@ function LoginPage() {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        void dispatch(loginWithGithub({ username, token })).then((action) => {
-            if (loginWithGithub.fulfilled.match(action)) {
-                void navigate('/');
-            }
-        });
+        await dispatch(loginWithGithub({ username, token })).unwrap();
+        void navigate('/');
     };
 
     return (
         <LoginWrapper>
             <LoginDialog>
-                <LoginForm onSubmit={handleSubmit}>
-                    <TextField
+                <LoginForm onSubmit={(e) => void handleSubmit(e)}>
+                    <StyledTextField
                         label="Username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                     />
-                    <TextField
+                    <StyledTextField
                         label="PAT token"
                         type="password"
                         value={token}
@@ -71,6 +69,4 @@ function LoginPage() {
             </LoginDialog>
         </LoginWrapper>
     );
-}
-
-export { LoginPage };
+};

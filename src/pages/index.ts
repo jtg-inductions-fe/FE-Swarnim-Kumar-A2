@@ -1,3 +1,3 @@
 export { Home } from './Home/Home';
-export { PageNotFound } from './PageNotFound/PageNotFound';
-export * from './Login';
+export { NotFoundPage } from './NotFound/NotFound';
+export { LoginPage } from './Login';

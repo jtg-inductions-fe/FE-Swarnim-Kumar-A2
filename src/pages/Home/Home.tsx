@@ -1,13 +1,11 @@
 import { Box, Typography } from '@mui/material';
 
-export function Home() {
-    return (
-        <Box>
-            <Typography 
-            variant="h2" 
-            align="center">
-                Search for any user on GitHub
-            </Typography>
-        </Box>
-    );
-}
+import { MESSAGES } from '@constants';
+
+export const Home = () => (
+    <Box>
+        <Typography variant="h2" align="center">
+            {MESSAGES.HOME.HOME_PAGE_TEXT}
+        </Typography>
+    </Box>
+);

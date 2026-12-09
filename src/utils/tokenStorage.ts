@@ -1,21 +1,17 @@
-import { TOKEN_LOCAL_STORAGE_KEY } from '@constants';
-
-import { Token } from './tokenStorage.types';
-
-function saveTokenToStorage(token: Token) {
-    localStorage.setItem(TOKEN_LOCAL_STORAGE_KEY, token.token);
+function saveToStorage(key: string, value: string) {
+    localStorage.setItem(key, value);
 }
 
 function clearStorage() {
     localStorage.clear();
 }
 
-function getTokenFromStorage() {
+function getFromStorage(key: string) {
     try {
-        return localStorage.getItem(TOKEN_LOCAL_STORAGE_KEY);
+        return localStorage.getItem(key);
     } catch {
         return null;
     }
 }
 
-export { saveTokenToStorage, clearStorage, getTokenFromStorage };
+export { saveToStorage, clearStorage, getFromStorage };

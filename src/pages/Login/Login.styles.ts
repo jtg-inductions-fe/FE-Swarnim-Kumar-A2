@@ -1,13 +1,12 @@
-import { ButtonWrapper } from 'components/Button';
+import { StyledButton } from 'components/Button';
 
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
+import { Box, Paper } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
 const LoginWrapper = styled(Box)(({ theme }) => ({
     boxSizing: 'border-box',
     display: 'flex',
-    minHeight: 'calc(100dvh - 64px)',
+    minHeight: 'calc(100vh - 64px)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: theme.spacing(3),
@@ -16,7 +15,7 @@ const LoginWrapper = styled(Box)(({ theme }) => ({
 const LoginDialog = styled(Paper)(({ theme }) => ({
     boxSizing: 'border-box',
     width: '100%',
-    maxWidth: 400,
+    maxWidth: '400px',
     padding: theme.spacing(5),
     color: theme.palette.text.primary,
     backgroundColor: theme.palette.secondary.main,
@@ -31,7 +30,7 @@ const LoginForm = styled('form')(({ theme }) => ({
     gap: theme.spacing(3),
 }));
 
-const SubmitButton = styled(ButtonWrapper)({
+const SubmitButton = styled(StyledButton)({
     width: '100%',
     margin: 0,
 });

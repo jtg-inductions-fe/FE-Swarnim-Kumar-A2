@@ -1,10 +1,10 @@
 import { Button, styled } from '@mui/material';
 
-const ButtonWrapper = styled(Button)(({ theme }) => ({
+const StyledButton = styled(Button)(({ theme }) => ({
     width: 'auto',
-    padding: '10px',
-    margin: '0px 15px',
+    padding: theme.spacing(2),
+    margin: theme.spacing(0, 2),
     backgroundColor: theme.palette.secondary.main,
 }));
 
-export { ButtonWrapper };
+export { StyledButton };

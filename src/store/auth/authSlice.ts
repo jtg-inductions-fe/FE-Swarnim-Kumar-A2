@@ -1,7 +1,6 @@
-import { getTokenFromStorage, saveTokenToStorage } from 'utils';
-
-import { ERROR_MESSAGES } from '@constants';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+
+import { getFromStorage, saveToStorage } from '@utils';
 
 import {
     AuthState,
@@ -10,6 +9,8 @@ import {
     GithubProfile,
     LoginResponse,
 } from './auth.types';
+
+import { ERROR_MESSAGES, TOKEN_LOCAL_STORAGE_KEY } from '@constants';
 
 export const loginWithGithub = createAsyncThunk<
     LoginResponse,
@@ -40,7 +41,7 @@ export const loginWithGithub = createAsyncThunk<
             return rejectWithValue(ERROR_MESSAGES.LOGIN.BAD_CREDENTIALS);
         }
 
-        saveTokenToStorage({ token: credentials.token });
+        saveToStorage(TOKEN_LOCAL_STORAGE_KEY, credentials.token);
         return {
             user: userData,
             token: credentials.token,
@@ -53,7 +54,7 @@ export const loginWithGithub = createAsyncThunk<
 const initialState: AuthState = {
     error: null,
     status: 'idle',
-    isAuthenticated: getTokenFromStorage() ? true : false,
+    isAuthenticated: getFromStorage(TOKEN_LOCAL_STORAGE_KEY) ? true : false,
     user: null,
 };
 
@@ -91,5 +92,7 @@ const authSlice = createSlice({
     },
 });
 
-export const { clearError, logout } = authSlice.actions;
-export const authReducer = authSlice.reducer;
+export const {
+    actions: { clearError, logout },
+    reducer: authReducer,
+} = authSlice;
