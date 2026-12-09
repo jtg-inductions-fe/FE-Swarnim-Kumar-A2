@@ -19,7 +19,7 @@ import {
 
 import { SearchOption, SearchTextField } from './Autcomplete.styles';
 
-import { DEBOUNCE_DELAY_MS, MESSAGES } from '@constants';
+import { DEBOUNCE_DELAY_MS, ERROR_MESSAGES, MESSAGES } from '@constants';
 
 export const InfiniteAutocomplete = () => {
     const dispatch = useAppDispatch();
@@ -28,7 +28,7 @@ export const InfiniteAutocomplete = () => {
 
     const urlQuery = searchParams.get('query') ?? '';
 
-    const { options, page, hasNext, status } = useAppSelector(
+    const { query, options, page, hasNext, status, error } = useAppSelector(
         (state) => state.searchReducer,
     );
     const [isOpen, setIsOpen] = useState(false);
@@ -56,6 +56,9 @@ export const InfiniteAutocomplete = () => {
     }, [dispatch, urlQuery]);
 
     const handleListboxScroll = (event: UIEvent<HTMLUListElement>) => {
+        if (isLoading || query !== urlQuery || !hasNext) {
+            return;
+        }
         const listboxNode = event.currentTarget;
         const isNearBottom =
             listboxNode.scrollHeight -
@@ -63,7 +66,7 @@ export const InfiniteAutocomplete = () => {
                 listboxNode.scrollTop <=
             500;
 
-        if (isNearBottom && hasNext && !(status == 'loading')) {
+        if (isNearBottom && hasNext) {
             void dispatch(fetchUsers({ query: urlQuery, page: page + 1 }));
         }
     };
@@ -96,6 +99,8 @@ export const InfiniteAutocomplete = () => {
             onClose={() => setIsOpen(false)}
             open={isOpen && urlQuery.length > 0}
             options={options}
+            getOptionLabel={(option) => option.login}
+            getOptionKey={(option) => option.id}
             loading={isLoading}
             inputValue={urlQuery}
             filterOptions={(x) => x}
@@ -107,7 +112,11 @@ export const InfiniteAutocomplete = () => {
                 },
             }}
             popupIcon={null}
-            noOptionsText={MESSAGES.SEARCH.NO_USERS_FOUND}
+            noOptionsText={
+                status === 'failed'
+                    ? (error ?? ERROR_MESSAGES.SEARCH.FAILED_TO_GET_USERS)
+                    : MESSAGES.SEARCH.NO_USERS_FOUND
+            }
             loadingText={MESSAGES.SEARCH.SEARCHING}
             renderOption={(
                 props: HTMLAttributes<HTMLLIElement> & { key: unknown },
@@ -151,7 +160,7 @@ export const InfiniteAutocomplete = () => {
                                                 );
                                             }}
                                         >
-                                            <Clear></Clear>
+                                            <Clear aria-label="clear search"></Clear>
                                         </IconButton>
                                     )}
                                     {params.InputProps.endAdornment}

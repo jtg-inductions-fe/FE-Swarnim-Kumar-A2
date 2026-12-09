@@ -72,7 +72,7 @@ export const fetchUsers = createAsyncThunk<
         return {
             items: users,
             page: query.page,
-            hasNext: true,
+            hasNext: users.length >= SEARCH_RESULTS_PER_PAGE,
         };
     } catch {
         return rejectWithValue(ERROR_MESSAGES.GLOBAL.UNEXPECTED_ERROR);
@@ -97,6 +97,9 @@ const searchSlice = createSlice({
                 state.error = null;
             })
             .addCase(fetchUsers.fulfilled, (state, action) => {
+                if (action.meta.arg.query !== state.query) {
+                    return;
+                }
                 const { items, page, hasNext } = action.payload;
                 state.status = 'succeeded';
                 state.page = page;
@@ -105,6 +108,9 @@ const searchSlice = createSlice({
                     page === 1 ? items : [...state.options, ...items];
             })
             .addCase(fetchUsers.rejected, (state, action) => {
+                if (action.meta.arg.query !== state.query) {
+                    return;
+                }
                 state.status = 'failed';
                 state.hasNext = false;
                 state.error =
