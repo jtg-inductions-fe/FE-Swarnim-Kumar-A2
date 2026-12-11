@@ -12,6 +12,7 @@ import {
     Avatar,
     CircularProgress,
     IconButton,
+    Link,
     Typography,
 } from '@mui/material';
 
@@ -80,12 +81,14 @@ export const InfiniteAutocomplete = ({
             const { key, ...listItemProps } = props;
 
             return (
-                <SearchOption key={key as Key} {...listItemProps}>
-                    <Avatar src={option.avatar_url} />
-                    <Typography variant="body1" color="background.default">
-                        {option.login}
-                    </Typography>
-                </SearchOption>
+                <Link href={`/user/${option.login}`} underline="none">
+                    <SearchOption key={key as Key} {...listItemProps}>
+                        <Avatar src={option.avatar_url} />
+                        <Typography variant="body1" color="background.default">
+                            {option.login}
+                        </Typography>
+                    </SearchOption>
+                </Link>
             );
         }}
         renderInput={(params) => (

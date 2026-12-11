@@ -6,7 +6,7 @@ import { BaseLayout } from 'layouts/BaseLayout';
 
 import { GlobalErrorFallback } from '@components';
 
-import { Home, LoginPage, NotFoundPage } from '@pages';
+import { Home, LoginPage, NotFoundPage, ProfilePage } from '@pages';
 
 const router = createBrowserRouter([
     {
@@ -18,6 +18,7 @@ const router = createBrowserRouter([
                 errorElement: <GlobalErrorFallback />,
                 children: [
                     { index: true, Component: Home },
+                    { path: 'user/:username', Component: ProfilePage },
                     {
                         Component: GuestRoute,
                         children: [{ path: '/login', Component: LoginPage }],

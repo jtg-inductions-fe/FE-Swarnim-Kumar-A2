@@ -19,11 +19,23 @@ interface GithubProfile {
 
 interface LoginResponse {
     user: GithubProfile;
-    // token: string;
 }
 
 interface GithubErrorResponse {
     message: string;
+}
+
+interface GithubUser {
+    login: string;
+    name: string | null;
+    avatar_url: string;
+    location: string | null;
+    followers: number;
+    following: number;
+    html_url: string;
+    bio: string | null;
+    email: string | null;
+    blog: string;
 }
 
 export type {
@@ -32,4 +44,5 @@ export type {
     GithubProfile,
     GithubErrorResponse,
     LoginResponse,
+    GithubUser,
 };

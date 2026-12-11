@@ -10,6 +10,7 @@ const Search = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     width: theme.typography.pxToRem(400),
+    height: theme.typography.pxToRem(50),
     marginLeft: theme.spacing(2),
 }));
 

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 
+import { CLASSIC_PAT, FINE_GRAINED_PAT } from 'constants/regex';
+
 import { CircularProgress } from '@mui/material';
 
 import { StyledTextField } from '@components';
@@ -13,6 +15,7 @@ import {
     SubmitButton,
 } from './Login.styles';
 
+import { ERROR_MESSAGES } from '@constants';
 import { useNotification } from '@services';
 
 export const LoginContainer = () => {
@@ -25,6 +28,12 @@ export const LoginContainer = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!(FINE_GRAINED_PAT.test(token) || CLASSIC_PAT.test(token))) {
+            showError(ERROR_MESSAGES.LOGIN.INVALID_TOKEN);
+            return;
+        }
+
         const result = await trigger({ username, token });
         if ('error' in result) {
             showError(result.error);

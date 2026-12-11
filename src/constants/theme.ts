@@ -4,10 +4,10 @@
  */
 export const COLORS = {
     PRIMARY: {
-        MAIN: '#26CD4D',
+        MAIN: '#272B33',
     },
     SECONDARY: {
-        MAIN: '#272B33',
+        MAIN: '#26CD4D',
     },
     BACKGROUND: {
         DEFAULT: '#0A0C10',

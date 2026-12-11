@@ -18,7 +18,7 @@ const LoginDialog = styled(Paper)(({ theme }) => ({
     maxWidth: '400px',
     padding: theme.spacing(5),
     color: theme.palette.text.primary,
-    backgroundColor: theme.palette.secondary.main,
+    backgroundColor: theme.palette.primary.main,
     border: `1px solid ${alpha(theme.palette.grey[500], 0.2)}`,
     borderRadius: theme.shape.borderRadius * 2,
 }));
