@@ -1,11 +1,15 @@
-import { AppBar, Box, TextField, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, Toolbar, Typography } from '@mui/material';
 
 import { StyledButton } from '@components';
 
-import { Search, StyledAppLogo, StyledAutoComplete } from './Header.styles';
+import { Search, StyledAppLogo } from './Header.styles';
 import { HeaderProps } from './Header.types';
 
-export const Header = ({ isAuthenticated, onLogout }: HeaderProps) => (
+export const Header = ({
+    isAuthenticated,
+    onLogout,
+    searchBar,
+}: HeaderProps) => (
     <Box flexGrow={1}>
         <AppBar position="sticky">
             <Toolbar>
@@ -17,20 +21,7 @@ export const Header = ({ isAuthenticated, onLogout }: HeaderProps) => (
                 {isAuthenticated && (
                     <StyledButton onClick={onLogout}>Logout</StyledButton>
                 )}
-                <Search>
-                    <StyledAutoComplete
-                        freeSolo
-                        options={[]}
-                        renderInput={(params) => (
-                            <TextField
-                                {...params}
-                                label="Search"
-                                variant="standard"
-                                size="small"
-                            />
-                        )}
-                    />
-                </Search>
+                {searchBar && <Search>{searchBar}</Search>}
             </Toolbar>
         </AppBar>
     </Box>

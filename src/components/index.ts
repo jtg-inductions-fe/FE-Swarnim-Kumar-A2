@@ -2,3 +2,7 @@ export { GlobalErrorFallback } from './GlobalErrorFallback/GlobalErrorFallback.c
 export { Header } from './Header/Header.component';
 export { StyledButton } from './Button/';
 export { StyledTextField } from './TextField';
+export {
+    InfiniteAutocomplete,
+    type InfiniteAutocompleteProps,
+} from './InfiniteAutocomplete/InfiniteAutocomplete.component';

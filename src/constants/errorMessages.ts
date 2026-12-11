@@ -9,4 +9,7 @@ export const ERROR_MESSAGES = {
     LOGIN: {
         BAD_CREDENTIALS: 'Username or PAT token was incorrect',
     },
+    SEARCH: {
+        FAILED_TO_GET_USERS: 'Failed to load users',
+    },
 };
