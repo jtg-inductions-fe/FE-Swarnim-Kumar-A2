@@ -19,7 +19,7 @@ interface GithubProfile {
 
 interface LoginResponse {
     user: GithubProfile;
-    token: string;
+    // token: string;
 }
 
 interface GithubErrorResponse {

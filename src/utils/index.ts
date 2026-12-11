@@ -1,1 +1,6 @@
-export { saveToStorage, getFromStorage, clearStorage } from './tokenStorage';
+export {
+    saveToStorage,
+    getFromStorage,
+    clearStorage,
+    STORAGE_CHANGE_EVENT,
+} from './tokenStorage';

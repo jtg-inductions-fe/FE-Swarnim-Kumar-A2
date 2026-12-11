@@ -1,7 +1,7 @@
-import { StyledButton } from 'components/Button';
-
-import { Box, Paper } from '@mui/material';
+import { Box, type BoxProps, Paper } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
+
+import { StyledButton } from '@components';
 
 const LoginWrapper = styled(Box)(({ theme }) => ({
     boxSizing: 'border-box',
@@ -23,7 +23,7 @@ const LoginDialog = styled(Paper)(({ theme }) => ({
     borderRadius: theme.shape.borderRadius * 2,
 }));
 
-const LoginForm = styled('form')(({ theme }) => ({
+const LoginForm = styled(Box)<BoxProps>(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',

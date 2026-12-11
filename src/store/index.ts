@@ -1,3 +1,3 @@
-export { store, type AppDispatch } from './store';
+export { store, type AppDispatch, type RootState } from './store';
 export { useAppDispatch, useAppSelector, useIsAuthenticated } from './hooks';
-export { clearError, logout, authReducer } from './auth/authSlice';
+export { useLazyGetUserByTokenQuery } from './githubApi';
