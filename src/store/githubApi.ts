@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 import { getFromStorage, saveToStorage } from '@utils';
 
+import { setToken } from './auth/authSlice';
 import { GithubCredentials, GithubProfile } from './types/auth.types';
 
 import { ERROR_MESSAGES, TOKEN_LOCAL_STORAGE_KEY } from '@constants';
@@ -20,7 +21,7 @@ export const githubApi = createApi({
     }),
     endpoints: (build) => ({
         getUserByToken: build.query<GithubProfile, GithubCredentials>({
-            async queryFn(credentials, _queryApi, _extraOptions, fetchWithBQ) {
+            async queryFn(credentials, queryApi, _extraOptions, fetchWithBQ) {
                 const result = await fetchWithBQ({
                     url: 'user',
                     headers: {
@@ -47,6 +48,7 @@ export const githubApi = createApi({
                 }
 
                 saveToStorage(TOKEN_LOCAL_STORAGE_KEY, credentials.token);
+                queryApi.dispatch(setToken(credentials.token));
 
                 return { data: userData };
             },
