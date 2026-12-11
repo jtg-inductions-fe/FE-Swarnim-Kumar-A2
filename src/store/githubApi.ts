@@ -4,7 +4,11 @@ import { getFromStorage, saveToStorage } from '@utils';
 
 import { setToken } from './auth/authSlice';
 import type { GithubResponse } from './search/search.types';
-import { GithubCredentials, GithubProfile } from './types/auth.types';
+import {
+    GithubCredentials,
+    GithubProfile,
+    GithubUser,
+} from './types/auth.types';
 
 import {
     ERROR_MESSAGES,
@@ -75,6 +79,9 @@ export const githubApi = createApi({
                         : undefined,
             },
         }),
+        getUserByUsername: build.query<GithubUser, string>({
+            query: (username) => `users/${encodeURIComponent(username)}`,
+        }),
     }),
 });
 
@@ -82,4 +89,5 @@ export const {
     useGetUserByTokenQuery,
     useLazyGetUserByTokenQuery,
     useSearchUsersInfiniteQuery,
+    useGetUserByUsernameQuery,
 } = githubApi;
