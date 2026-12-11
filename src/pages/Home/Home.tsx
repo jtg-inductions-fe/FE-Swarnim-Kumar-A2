@@ -1,9 +1,3 @@
-import { Box, Typography } from '@mui/material';
+import { HomeContainer } from '@containers';
 
-export const Home = () => (
-    <Box>
-        <Typography variant="h2" align="center">
-            Search for any user on Github
-        </Typography>
-    </Box>
-);
+export const Home = () => <HomeContainer />;

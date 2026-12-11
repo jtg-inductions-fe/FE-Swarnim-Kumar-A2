@@ -3,9 +3,14 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { getFromStorage, saveToStorage } from '@utils';
 
 import { setToken } from './auth/authSlice';
+import type { GithubResponse } from './search/search.types';
 import { GithubCredentials, GithubProfile } from './types/auth.types';
 
-import { ERROR_MESSAGES, TOKEN_LOCAL_STORAGE_KEY } from '@constants';
+import {
+    ERROR_MESSAGES,
+    SEARCH_RESULTS_PER_PAGE,
+    TOKEN_LOCAL_STORAGE_KEY,
+} from '@constants';
 
 export const githubApi = createApi({
     reducerPath: 'githubApi',
@@ -53,7 +58,28 @@ export const githubApi = createApi({
                 return { data: userData };
             },
         }),
+        searchUsers: build.infiniteQuery<GithubResponse, string, number>({
+            query: ({ queryArg, pageParam }) => ({
+                url: 'search/users',
+                params: {
+                    q: queryArg,
+                    page: pageParam,
+                    per_page: SEARCH_RESULTS_PER_PAGE,
+                },
+            }),
+            infiniteQueryOptions: {
+                initialPageParam: 1,
+                getNextPageParam: (lastPage, _allPages, lastPageParam) =>
+                    lastPage.items.length >= SEARCH_RESULTS_PER_PAGE
+                        ? lastPageParam + 1
+                        : undefined,
+            },
+        }),
     }),
 });
 
-export const { useGetUserByTokenQuery, useLazyGetUserByTokenQuery } = githubApi;
+export const {
+    useGetUserByTokenQuery,
+    useLazyGetUserByTokenQuery,
+    useSearchUsersInfiniteQuery,
+} = githubApi;

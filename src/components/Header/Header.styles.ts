@@ -6,4 +6,11 @@ const StyledAppLogo = styled(Box)(() => ({
     display: 'block',
 }));
 
-export { StyledAppLogo };
+const Search = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    width: theme.typography.pxToRem(400),
+    marginLeft: theme.spacing(2),
+}));
+
+export { Search, StyledAppLogo };
