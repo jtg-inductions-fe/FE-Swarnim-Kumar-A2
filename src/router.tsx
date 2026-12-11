@@ -1,22 +1,27 @@
 import { createBrowserRouter } from 'react-router';
 
 import { App } from 'App';
+import { GuestRoute } from 'GuestRoute';
 import { BaseLayout } from 'layouts/BaseLayout';
 
 import { GlobalErrorFallback } from '@components';
 
-import { Home, PageNotFound } from '@pages';
+import { Home, LoginPage, NotFoundPage } from '@pages';
 
 const router = createBrowserRouter([
     {
         Component: App,
         children: [
+            { path: '*', Component: NotFoundPage },
             {
                 Component: BaseLayout,
                 errorElement: <GlobalErrorFallback />,
                 children: [
                     { index: true, Component: Home },
-                    { path: '*', Component: PageNotFound },
+                    {
+                        Component: GuestRoute,
+                        children: [{ path: '/login', Component: LoginPage }],
+                    },
                 ],
             },
         ],

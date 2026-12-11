@@ -4,6 +4,9 @@
         "paths": {
             "@assets/*": ["assets/*"],
             "@constants": ["constants"],
+            "@containers": ["containers"],
+            "@services": ["services"],
+            "@services/*": ["services/*"],
             "@theme": ["theme"],
             "@pages": ["pages"],
             "@components": ["components"],

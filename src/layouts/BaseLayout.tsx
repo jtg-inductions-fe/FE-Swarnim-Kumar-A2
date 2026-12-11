@@ -1,12 +1,12 @@
 import { Outlet } from 'react-router';
 
-import { Header } from 'components';
-
 import { Box } from '@mui/material';
+
+import { HeaderContainer } from '@containers';
 
 export const BaseLayout = () => (
     <Box>
-        <Header />
+        <HeaderContainer />
         <Outlet />
     </Box>
 );

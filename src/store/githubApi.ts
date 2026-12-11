@@ -1,0 +1,59 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+import { getFromStorage, saveToStorage } from '@utils';
+
+import { setToken } from './auth/authSlice';
+import { GithubCredentials, GithubProfile } from './types/auth.types';
+
+import { ERROR_MESSAGES, TOKEN_LOCAL_STORAGE_KEY } from '@constants';
+
+export const githubApi = createApi({
+    reducerPath: 'githubApi',
+    baseQuery: fetchBaseQuery({
+        baseUrl: 'https://api.github.com/',
+        prepareHeaders: (headers) => {
+            const token = getFromStorage(TOKEN_LOCAL_STORAGE_KEY);
+            if (token && !headers.has('Authorization')) {
+                headers.set('Authorization', `Bearer ${token}`);
+            }
+            headers.set('Accept', 'application/vnd.github+json');
+        },
+    }),
+    endpoints: (build) => ({
+        getUserByToken: build.query<GithubProfile, GithubCredentials>({
+            async queryFn(credentials, queryApi, _extraOptions, fetchWithBQ) {
+                const result = await fetchWithBQ({
+                    url: 'user',
+                    headers: {
+                        Authorization: `Bearer ${credentials.token}`,
+                    },
+                });
+
+                if (result.error) {
+                    return { error: result.error };
+                }
+
+                const userData = result.data as GithubProfile;
+
+                if (
+                    userData.login.toLowerCase() !==
+                    credentials.username.toLowerCase()
+                ) {
+                    return {
+                        error: {
+                            status: 404,
+                            data: ERROR_MESSAGES.LOGIN.BAD_CREDENTIALS,
+                        },
+                    };
+                }
+
+                saveToStorage(TOKEN_LOCAL_STORAGE_KEY, credentials.token);
+                queryApi.dispatch(setToken(credentials.token));
+
+                return { data: userData };
+            },
+        }),
+    }),
+});
+
+export const { useGetUserByTokenQuery, useLazyGetUserByTokenQuery } = githubApi;

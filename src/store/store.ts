@@ -1,13 +1,22 @@
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { configureStore } from '@reduxjs/toolkit';
 
-const rootReducer = combineReducers({});
+import { authReducer } from './auth/authSlice';
+import { githubApi } from './githubApi';
 
-export type RootState = ReturnType<typeof rootReducer>;
-export function setupStore(preloadedState?: Partial<RootState>) {
+export function setupStore() {
     return configureStore({
-        reducer: rootReducer,
-        preloadedState,
+        reducer: {
+            [githubApi.reducerPath]: githubApi.reducer,
+            auth: authReducer,
+        },
+        middleware: (getDefaultMiddleware) =>
+            getDefaultMiddleware().concat(githubApi.middleware),
     });
 }
 
-export const store = setupStore();
+const store = setupStore();
+
+type RootState = ReturnType<typeof store.getState>;
+type AppDispatch = typeof store.dispatch;
+
+export { store, type AppDispatch, type RootState };
